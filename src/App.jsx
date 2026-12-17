@@ -4,7 +4,7 @@ import Search from "./Page/Search/Search";
 import Library from "./Page/Library/Library";
 
 import { Route, Routes, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "motion/react";
 
 function App() {
   const location = useLocation();
