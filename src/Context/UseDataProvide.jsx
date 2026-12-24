@@ -21,8 +21,11 @@ export function UseDataProvider({ children }) {
     async function fetchData() {
       setIsLaoding(true);
       try {
+        const params = new URLSearchParams();
+        if (query?.trim()) params.set("q", query.trim());
+        if (API_KEY) params.set("key", API_KEY);
         const res = await fetch(
-          `https://www.googleapis.com/books/v1/volumes?${query && q=query}&key=${API_KEY} `,
+          `https://www.googleapis.com/books/v1/volumes?${params.toString()}`,
         );
         const data = await res.json();
         const books = data.items;
