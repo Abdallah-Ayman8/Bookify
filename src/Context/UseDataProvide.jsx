@@ -2,7 +2,7 @@ import { createContext, useEffect, useState } from "react";
 
 const DataContext = createContext();
 export default DataContext;
-const API_KEY = process.env.API_KEY;
+const API_KEY = import.meta.env.VITE_GOOGLE_BOOKS_API_KEY;
 
 export function UseDataProvider({ children }) {
   const [query, setQuery] = useState("outliers");
@@ -22,7 +22,7 @@ export function UseDataProvider({ children }) {
       setIsLaoding(true);
       try {
         const res = await fetch(
-          `https://www.googleapis.com/books/v1/volumes?${query && "q"=query}&key=${API_KEY} `,
+          `https://www.googleapis.com/books/v1/volumes?${query && q=query}&key=${API_KEY} `,
         );
         const data = await res.json();
         const books = data.items;
